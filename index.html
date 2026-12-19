@@ -9,14 +9,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #050b14;
-      --panel: #0c1829;
-      --cyan: #22d3ee;
-      --gold: #facc15;
-      --emerald: #10b981;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --line: rgba(34, 211, 238, 0.22);
+      --bg: #050b14; --panel: #0c1829; --cyan: #22d3ee; --gold: #facc15;
+      --emerald: #10b981; --text: #f8fafc; --muted: #94a3b8; --line: rgba(34,211,238,0.22);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
     body { background: var(--bg); color: var(--text); line-height: 1.7; }
@@ -24,78 +18,57 @@
 
     header {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(5, 11, 20, 0.92); backdrop-filter: blur(10px);
+      background: rgba(5,11,20,0.92); backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line); padding: 12px 0;
     }
     .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-weight: 900; }
     .brand-badge {
       width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
-      border: 1px solid var(--cyan); color: var(--cyan); background: rgba(34, 211, 238, 0.1);
+      border: 1px solid var(--cyan); color: var(--cyan); background: rgba(34,211,238,0.1);
     }
-    .nav-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     .btn, .btn-wa {
       border: 0; border-radius: 10px; padding: 9px 14px; font-weight: 800;
       cursor: pointer; text-decoration: none; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 6px;
     }
-    .btn { background: rgba(250, 204, 21, 0.14); color: var(--gold); border: 1px solid rgba(250, 204, 21, 0.5); }
-    .btn-primary { background: linear-gradient(135deg, #06b6d4, #0284c7); color: #04101a; }
-    .btn-wa { background: linear-gradient(135deg, #10b981, #059669); color: #041d14; }
+    .btn-primary { background: linear-gradient(135deg,#06b6d4,#0284c7); color: #04101a; }
+    .btn-wa { background: linear-gradient(135deg,#10b981,#059669); color: #041d14; }
 
-    .uploader {
-      display: none; background: #081322; border-bottom: 1px solid var(--line); padding: 16px 0;
+    /* لوحة الأدمن مخفية افتراضياً ولا تظهر للطلاب */
+    .admin-panel {
+      display: none; background: #091526; border-bottom: 2px solid var(--gold); padding: 18px 0;
     }
-    .uploader.open { display: block; }
-    .uploader-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .admin-panel.open { display: block; }
+    .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
-    .box label { display: block; font-size: 0.85rem; color: var(--cyan); font-weight: 800; margin-bottom: 6px; }
-    .box input { width: 100%; color: var(--muted); font-size: 0.82rem; }
+    .box label { display: block; font-size: 0.82rem; color: var(--gold); font-weight: 800; margin-bottom: 6px; }
+    .box input, .box select {
+      width: 100%; background: #050b14; color: #fff; border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 8px; padding: 8px; font-size: 0.85rem;
+    }
+    #adminStatus { margin-top: 10px; font-size: 0.88rem; font-weight: 800; color: var(--cyan); }
 
     .hero {
       padding: 52px 0;
-      background: radial-gradient(circle at 85% 20%, rgba(34, 211, 238, 0.18), transparent 50%), var(--bg);
+      background: radial-gradient(circle at 85% 20%, rgba(34,211,238,0.18), transparent 50%), var(--bg);
       border-bottom: 1px solid var(--line);
     }
     .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; align-items: center; }
-    .hero h1 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); font-weight: 900; line-height: 1.25; margin-bottom: 12px; }
+    .hero h1 { font-size: clamp(1.7rem,3.6vw,2.5rem); font-weight: 900; line-height: 1.25; margin-bottom: 12px; }
     .hero h1 span { color: var(--cyan); }
     .hero p { color: var(--muted); margin-bottom: 20px; }
-    .portrait-card {
-      background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 12px; text-align: center;
-    }
-    .portrait-card img {
-      width: 100%; height: 340px; object-fit: cover; object-position: top center; border-radius: 14px; display: block;
-    }
+    .portrait-card { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 12px; text-align: center; }
+    .portrait-card img { width: 100%; height: 340px; object-fit: cover; object-position: top center; border-radius: 14px; display: block; }
     .portrait-cap { margin-top: 10px; font-weight: 900; color: var(--gold); }
 
     section.sec { padding: 42px 0; }
-    .sec-title { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
-    .tab { background: var(--panel); color: var(--text); border: 1px solid var(--line); padding: 8px 14px; border-radius: 10px; font-weight: 800; cursor: pointer; }
-    .tab.active { background: var(--cyan); color: #04101a; }
-
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-    .card {
-      background: var(--panel); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; overflow: hidden;
-      display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .thumb {
-      height: 165px; padding: 14px; position: relative; overflow: hidden;
-      display: flex; align-items: flex-end; justify-content: space-between;
-      background: linear-gradient(135deg, #0b2545, #0e7490);
-    }
-    .thumb img {
-      width: 92px; height: 118px; object-fit: cover; object-position: top center;
-      border-radius: 12px; border: 1px solid rgba(255,255,255,0.25);
-    }
+    .card { background: var(--panel); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+    .thumb { height: 165px; padding: 14px; display: flex; align-items: flex-end; justify-content: space-between; background: linear-gradient(135deg,#0b2545,#0e7490); }
+    .thumb img { width: 92px; height: 118px; object-fit: cover; object-position: top center; border-radius: 12px; border: 1px solid rgba(255,255,255,0.25); }
     .card-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; justify-content: space-between; }
-    .card h3 { font-size: 1.05rem; font-weight: 800; }
-    .card p { font-size: 0.88rem; color: var(--muted); }
 
-    .closing {
-      background: linear-gradient(135deg, #240c18, #0b192c);
-      border-top: 1px solid rgba(244, 63, 94, 0.35); border-bottom: 1px solid var(--line); padding: 32px 0;
-    }
+    .closing { background: linear-gradient(135deg,#240c18,#0b192c); border-top: 1px solid rgba(244,63,94,0.35); border-bottom: 1px solid var(--line); padding: 32px 0; }
     .closing-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; align-items: center; }
     .closing img { width: 100%; max-height: 250px; object-fit: cover; object-position: top center; border-radius: 14px; display: block; }
 
@@ -105,9 +78,7 @@
     footer a { color: var(--gold); text-decoration: none; font-weight: 800; }
     .copy { text-align: center; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 14px; font-size: 0.84rem; }
 
-    @media (max-width: 820px) {
-      .hero-grid, .closing-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 820px) { .hero-grid, .closing-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -121,38 +92,40 @@
         </span>
         <span>مستر أنس شبل <small style="display:block;color:var(--gold);font-size:0.75rem;">دحيح الكيمياء</small></span>
       </a>
-      <div class="nav-actions">
-        <button type="button" class="btn" onclick="toggleUploader()">رفع / تبديل الصور</button>
-        <a class="btn-wa" target="_blank" href="https://wa.me/201034098417?text=اشتراك%20منصة%20مستر%20أنس%20شبل">واتساب: 01034098417</a>
-      </div>
+      <a class="btn-wa" target="_blank" href="https://wa.me/201034098417?text=اشتراك%20منصة%20مستر%20أنس%20شبل">واتساب: 01034098417</a>
     </div>
   </header>
 
-  <div class="uploader" id="uploader">
-    <div class="wrap uploader-grid">
-      <div class="box">
-        <label for="fPortrait">صورة المحاضر والكورسات (افتراضي: img1.png)</label>
-        <input type="file" id="fPortrait" accept="image/*" onchange="setImg(event, 'portrait')" />
+  <!-- تظهر فقط إذا فتحت الرابط بـ ?admin=1 -->
+  <div class="admin-panel" id="adminPanel">
+    <div class="wrap">
+      <div class="admin-grid">
+        <div class="box"><label>Owner / Org</label><input id="ghOwner" placeholder="anss97840-a11y" /></div>
+        <div class="box"><label>Repo Name</label><input id="ghRepo" placeholder="Eldaheeh-in-Chemistry" /></div>
+        <div class="box"><label>Branch</label><input id="ghBranch" value="main" /></div>
+        <div class="box"><label>GitHub Token (جلسة فقط)</label><input id="ghToken" type="password" placeholder="github_pat_..." /></div>
+        <div class="box">
+          <label>الملف المستهدف</label>
+          <select id="ghTarget">
+            <option value="img1.png">img1.png (المحاضر والكورسات)</option>
+            <option value="img2.png">img2.png (بانر النهاية)</option>
+          </select>
+        </div>
+        <div class="box"><label>اختر صورة</label><input id="ghFile" type="file" accept="image/*" /></div>
       </div>
-      <div class="box">
-        <label for="fBanner">صورة بانر النهاية (افتراضي: img2.png)</label>
-        <input type="file" id="fBanner" accept="image/*" onchange="setImg(event, 'banner')" />
+      <div style="margin-top:12px;">
+        <button type="button" class="btn btn-primary" onclick="pushToGitHub()">رفع وتحديث للجميع عبر GitHub</button>
       </div>
-      <div class="box" style="display:flex;align-items:center;justify-content:center;">
-        <button type="button" class="btn" onclick="resetImgs()">استعادة الافتراضي</button>
-      </div>
+      <div id="adminStatus"></div>
     </div>
   </div>
 
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <h1 id="hookLine">لو الكيمياء عاملاك جنان، ادخل هنا وشوف الأمان — <span>دحيح الكيمياء</span></h1>
+        <h1>لو الكيمياء عاملاك جنان، ادخل هنا وشوف الأمان — <span>دحيح الكيمياء</span></h1>
         <p>منصة مستر أنس شبل للثانوية العامة: شرح واضح، حل مكثف، ومتابعة مباشرة مع التيم.</p>
-        <div class="nav-actions">
-          <a href="#courses" class="btn btn-primary">ابدأ الكورسات</a>
-          <button type="button" class="btn" onclick="cycleHook()">تغيير الهوك المقفي</button>
-        </div>
+        <a href="#courses" class="btn btn-primary">ابدأ الكورسات</a>
       </div>
       <div class="portrait-card">
         <img id="heroImg" src="img1.png" alt="مستر أنس شبل" />
@@ -163,44 +136,26 @@
 
   <section class="sec" id="courses">
     <div class="wrap">
-      <div class="sec-title">
-        <h2>الكورسات المتاحة</h2>
-        <span id="countTxt" style="color:var(--cyan);font-weight:800;">3 كورسات</span>
-      </div>
-      <div class="tabs">
-        <button type="button" class="tab active" onclick="filterGrade('all', this)">الكل</button>
-        <button type="button" class="tab" onclick="filterGrade('3', this)">تالتة ثانوي</button>
-        <button type="button" class="tab" onclick="filterGrade('2', this)">تانية ثانوي</button>
-      </div>
-      <div class="grid" id="coursesGrid">
-        <article class="card" data-g="3">
+      <h2 style="margin-bottom:18px;">الكورسات المتاحة</h2>
+      <div class="grid">
+        <article class="card">
           <div class="thumb">
             <div><small style="color:var(--gold);font-weight:800;">الباب الأول</small><h3 style="color:#fff;">العناصر الانتقالية</h3></div>
             <img class="c-img" src="img1.png" alt="العناصر الانتقالية" />
           </div>
           <div class="card-body">
-            <div><h3>العناصر الانتقالية والحديد</h3><p>شرح + معادلات + بنك أسئلة.</p></div>
+            <div><h3>العناصر الانتقالية والحديد</h3><p style="color:var(--muted);font-size:0.88rem;">شرح + معادلات + بنك أسئلة.</p></div>
             <a class="btn btn-primary" target="_blank" href="https://wa.me/201034098417?text=حجز%20العناصر%20الانتقالية">احجز عبر واتساب</a>
           </div>
         </article>
-        <article class="card" data-g="3">
+        <article class="card">
           <div class="thumb" style="background:linear-gradient(135deg,#241145,#7c3aed);">
             <div><small style="color:var(--gold);font-weight:800;">من الصفر</small><h3 style="color:#fff;">الكيمياء العضوية</h3></div>
             <img class="c-img" src="img1.png" alt="الكيمياء العضوية" />
           </div>
           <div class="card-body">
-            <div><h3>الكيمياء العضوية</h3><p>تسمية وتحويلات وحل شامل.</p></div>
+            <div><h3>الكيمياء العضوية</h3><p style="color:var(--muted);font-size:0.88rem;">تسمية وتحويلات وحل شامل.</p></div>
             <a class="btn btn-primary" target="_blank" href="https://wa.me/201034098417?text=حجز%20الكيمياء%20العضوية">احجز عبر واتساب</a>
-          </div>
-        </article>
-        <article class="card" data-g="2">
-          <div class="thumb" style="background:linear-gradient(135deg,#072b22,#059669);">
-            <div><small style="color:var(--gold);font-weight:800;">تأسيس</small><h3 style="color:#fff;">الذرة والجدول</h3></div>
-            <img class="c-img" src="img1.png" alt="الذرة والجدول" />
-          </div>
-          <div class="card-body">
-            <div><h3>بنية الذرة والجدول الدوري</h3><p>تأسيس قوي للثانوية.</p></div>
-            <a class="btn btn-primary" target="_blank" href="https://wa.me/201034098417?text=حجز%20كورس%20تانية%20ثانوي">احجز عبر واتساب</a>
           </div>
         </article>
       </div>
@@ -221,68 +176,78 @@
   <footer>
     <div class="wrap">
       <div class="foot-grid">
-        <div>
-          <h4>مستر أنس شبل — دحيح الكيمياء</h4>
-          <p>منصة تعليمية للثانوية العامة.</p>
-        </div>
+        <div><h4>مستر أنس شبل — دحيح الكيمياء</h4><p>منصة تعليمية للثانوية العامة.</p></div>
         <div>
           <h4>التواصل</h4>
           <p>واتساب: <a target="_blank" href="https://wa.me/201034098417">01034098417</a></p>
           <p>إيميل العمل: <a href="mailto:mranasshibl@gmail.com">mranasshibl@gmail.com</a></p>
         </div>
-        <div>
-          <h4>السياسات</h4>
-          <p>المحتوى مخصص للطلاب المشتركين فقط.</p>
-        </div>
+        <div><h4>السياسات</h4><p>المحتوى مخصص للطلاب المشتركين فقط.</p></div>
       </div>
       <div class="copy">جميع الحقوق محفوظة © 2026 مستر أنس شبل (دحيح الكيمياء)</div>
     </div>
   </footer>
 
   <script>
-    const K1 = 'anas_v2_p', K2 = 'anas_v2_b';
-    const hooks = [
-      'لو الكيمياء عاملاك جنان، ادخل هنا وشوف الأمان — <span>دحيح الكيمياء</span>',
-      'بدل ما تلف وتحتار، ادخل هنا وخد القرار — <span>مستر أنس شبل</span>',
-      'لو الكيمياء عاملة لك جبال، ادخل هنا وشوف الحال — <span>دحيح الكيمياء</span>'
-    ];
-    let hi = 0;
-    function cycleHook() { hi = (hi + 1) % hooks.length; document.getElementById('hookLine').innerHTML = hooks[hi]; }
-    function toggleUploader() { document.getElementById('uploader').classList.toggle('open'); }
-    function applyImgs() {
-      const p = localStorage.getItem(K1) || 'img1.png';
-      const b = localStorage.getItem(K2) || 'img2.png';
-      document.getElementById('heroImg').src = p;
-      document.querySelectorAll('.c-img').forEach(el => el.src = p);
-      document.getElementById('bannerImg').src = b;
+    if (new URLSearchParams(location.search).get('admin') === '1') {
+      document.getElementById('adminPanel').classList.add('open');
     }
-    function setImg(e, kind) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const r = new FileReader();
-      r.onload = () => {
-        try { localStorage.setItem(kind === 'portrait' ? K1 : K2, r.result); } catch (_) {}
-        applyImgs();
-      };
-      r.readAsDataURL(file);
-    }
-    function resetImgs() {
-      localStorage.removeItem(K1); localStorage.removeItem(K2);
-      document.getElementById('fPortrait').value = ''; document.getElementById('fBanner').value = '';
-      applyImgs();
-    }
-    function filterGrade(g, btn) {
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      btn.classList.add('active');
-      let n = 0;
-      document.querySelectorAll('#coursesGrid .card').forEach(c => {
-        const show = g === 'all' || c.dataset.g === g;
-        c.style.display = show ? 'flex' : 'none';
-        if (show) n++;
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(String(r.result).split(',')[1]);
+        r.onerror = reject;
+        r.readAsDataURL(file);
       });
-      document.getElementById('countTxt').textContent = n + ' كورسات';
     }
-    applyImgs();
+
+    async function pushToGitHub() {
+      const status = document.getElementById('adminStatus');
+      const owner = document.getElementById('ghOwner').value.trim();
+      const repo = document.getElementById('ghRepo').value.trim();
+      const branch = document.getElementById('ghBranch').value.trim() || 'main';
+      const token = document.getElementById('ghToken').value.trim();
+      const path = document.getElementById('ghTarget').value;
+      const file = document.getElementById('ghFile').files?.[0];
+
+      if (!owner || !repo || !token || !file) {
+        status.textContent = 'أكمل Owner و Repo و Token واختر صورة.';
+        return;
+      }
+
+      status.textContent = 'جاري الرفع إلى GitHub...';
+      const apiBase = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodeURIComponent(path)}`;
+      const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' };
+
+      let sha;
+      const check = await fetch(`${apiBase}?ref=${encodeURIComponent(branch)}`, { headers });
+      if (check.ok) {
+        const meta = await check.json();
+        sha = meta.sha;
+      }
+
+      const content = await fileToBase64(file);
+      const putRes = await fetch(apiBase, {
+        method: 'PUT',
+        headers: { ...headers, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: `Update ${path}`, content, branch, ...(sha ? { sha } : {}) })
+      });
+
+      if (!putRes.ok) {
+        status.textContent = `فشل الرفع (${putRes.status}). راجع التوكن والصلاحيات.`;
+        return;
+      }
+
+      status.textContent = `تم تحديث ${path} على GitHub. انتظر اكتمال النشر ثم حدّث الصفحة.`;
+      const v = `?v=${Date.now()}`;
+      if (path === 'img1.png') {
+        document.getElementById('heroImg').src = `img1.png${v}`;
+        document.querySelectorAll('.c-img').forEach(el => el.src = `img1.png${v}`);
+      } else {
+        document.getElementById('bannerImg').src = `img2.png${v}`;
+      }
+    }
   </script>
 </body>
 </html>
